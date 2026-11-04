@@ -1,5 +1,5 @@
 [versions]
-agp = "8.10.1"
+agp = "9.5.0"
 colorpickerview = "2.2.4"
 compactcalendarview = "3.0.0"
 cosmocalendar = "1.0.4"
