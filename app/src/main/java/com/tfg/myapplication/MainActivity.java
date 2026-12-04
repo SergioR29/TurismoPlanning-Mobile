@@ -105,7 +105,7 @@ public class MainActivity extends AppCompatActivity {
 
                     LocalDate fechaPlazo = LocalDate.of(anioFecha, mesFecha, diaFecha);
                     if(fechaPlazo.isAfter(fechaHoy)) {
-                        int borrados = DB.delete("Tareas", "Plazo_Fecha < '" + fechaPlazo.format(formatter) + "'", null);
+                        int borrados = DB.delete("Tareas", "Plazo_Fecha == '" + fechaPlazo.format(formatter) + "'", null);
                         if(borrados > 0) {
                             Log.i("Info", "Eventos pasados de fecha borrados");
                         } else {
