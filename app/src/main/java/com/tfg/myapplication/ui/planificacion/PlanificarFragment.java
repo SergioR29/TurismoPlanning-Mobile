@@ -154,7 +154,10 @@ public class PlanificarFragment extends Fragment {
                 DatePickerDialog fecha = new DatePickerDialog(requireContext(), new DatePickerDialog.OnDateSetListener() {
                     @Override
                     public void onDateSet(DatePicker view, int year, int monthofYear, int dayOfMonth) {
-                        FI.setText(dayOfMonth + "/" + (monthofYear + 1) + "/" + year);
+                        if(dayOfMonth >= 10 && (monthofYear + 1) >= 10) FI.setText(dayOfMonth + "/" + (monthofYear + 1) + "/" + year);
+                        if(dayOfMonth >= 10 && (monthofYear + 1) < 10) FI.setText(dayOfMonth + "/0" + (monthofYear + 1) + "/" + year);
+                        if(dayOfMonth < 10 && (monthofYear + 1) >= 10) FI.setText("0" + dayOfMonth + "/" + (monthofYear + 1) + "/" + year);
+                        if(dayOfMonth < 10 && (monthofYear + 1) < 10) FI.setText("0" + dayOfMonth + "/0" + (monthofYear + 1) + "/" + year);
                     }
                 }, year, month, day);
 
@@ -174,7 +177,10 @@ public class PlanificarFragment extends Fragment {
                 DatePickerDialog fecha = new DatePickerDialog(requireContext(), new DatePickerDialog.OnDateSetListener() {
                     @Override
                     public void onDateSet(DatePicker view, int year, int monthofYear, int dayOfMonth) {
-                        FF.setText(dayOfMonth + "/" + (monthofYear + 1) + "/" + year);
+                        if(dayOfMonth >= 10 && (monthofYear + 1) >= 10) FF.setText(dayOfMonth + "/" + (monthofYear + 1) + "/" + year);
+                        if(dayOfMonth >= 10 && (monthofYear + 1) < 10) FF.setText(dayOfMonth + "/0" + (monthofYear + 1) + "/" + year);
+                        if(dayOfMonth < 10 && (monthofYear + 1) >= 10) FF.setText("0" + dayOfMonth + "/" + (monthofYear + 1) + "/" + year);
+                        if(dayOfMonth < 10 && (monthofYear + 1) < 10) FF.setText("0" + dayOfMonth + "/0" + (monthofYear + 1) + "/" + year);
                     }
                 }, year, month, day);
 

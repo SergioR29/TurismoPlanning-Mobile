@@ -85,8 +85,7 @@ public class MainActivity extends AppCompatActivity {
                     String fecha = filas.getString(0);
                     char[] fechaArray = fecha.toCharArray();
 
-                    int diafecha = 0, mesfecha = 0, aniofecha = 0;
-                    char[] arrDia = new char[2], arrMes = new char[2], arrAnio = new char[2];
+                    char[] arrDia = new char[2], arrMes = new char[2], arrAnio = new char[4];
                     for(int i=0; i < fechaArray.length; i++) {
                         if(i <= 1) {
                             arrDia[i] = fechaArray[i];
@@ -96,6 +95,10 @@ public class MainActivity extends AppCompatActivity {
                             arrAnio[i-6] = fechaArray[i];
                         }
                     }
+                    Log.i("Día obtenido", String.valueOf(arrDia));
+                    Log.i("Mes obtenido", String.valueOf(arrMes));
+                    Log.i("Año obtenido", String.valueOf(arrAnio));
+
                     int diaFecha = Integer.parseInt(String.valueOf(arrDia));
                     int mesFecha = Integer.parseInt(String.valueOf(arrMes));
                     int anioFecha = Integer.parseInt(String.valueOf(arrAnio));
@@ -110,11 +113,11 @@ public class MainActivity extends AppCompatActivity {
                         }
                     }
                 } while(filas.moveToNext());
-                filas.close();
             } else {
                 Log.i("Info", "No hay eventos pasados de fecha");
             }
-        } catch(SQLException ex) {
+            filas.close();
+        } catch(Exception ex) {
             Log.e("Error", "Error al eliminar eventos pasados de fecha", ex);
         }
     }
