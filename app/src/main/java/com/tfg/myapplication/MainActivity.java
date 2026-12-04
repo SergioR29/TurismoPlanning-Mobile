@@ -20,6 +20,8 @@ import android.database.*;
 import android.database.sqlite.SQLiteDatabase;
 
 import java.time.LocalDate;
+import java.time.chrono.ChronoLocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -73,15 +75,45 @@ public class MainActivity extends AppCompatActivity {
         //Método que automáticamente elimina los eventos pasados en vista de la fecha de hoy
         try {
             LocalDate fechaHoy = LocalDate.now();
-            String texto = fechaHoy.getDayOfMonth() + "/" + fechaHoy.getMonthValue() + "/" + fechaHoy.getYear();
 
-            int borrados = DB.delete("Tareas", "Plazo_Fecha < '" + texto + "'", null);
-            if(borrados > 0) {
-                Log.i("Info", "Eventos pasados de fecha borrados");
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+            Log.i("Fecha de hoy", fechaHoy.format(formatter));
+
+            Cursor filas = DB.rawQuery("SELECT t.Plazo_Fecha FROM Tareas t", null);
+            if(filas.moveToFirst()) {
+                do {
+                    String fecha = filas.getString(0);
+                    char[] fechaArray = fecha.toCharArray();
+
+                    int diafecha = 0, mesfecha = 0, aniofecha = 0;
+                    char[] arrDia = new char[2], arrMes = new char[2], arrAnio = new char[2];
+                    for(int i=0; i < fechaArray.length; i++) {
+                        if(i <= 1) {
+                            arrDia[i] = fechaArray[i];
+                        } else if(i >= 3 && i <= 4) {
+                            arrMes[i-3] = fechaArray[i];
+                        } else if(i >= 6) {
+                            arrAnio[i-6] = fechaArray[i];
+                        }
+                    }
+                    int diaFecha = Integer.parseInt(String.valueOf(arrDia));
+                    int mesFecha = Integer.parseInt(String.valueOf(arrMes));
+                    int anioFecha = Integer.parseInt(String.valueOf(arrAnio));
+
+                    LocalDate fechaPlazo = LocalDate.of(anioFecha, mesFecha, diaFecha);
+                    if(fechaPlazo.isAfter(fechaHoy)) {
+                        int borrados = DB.delete("Tareas", "Plazo_Fecha < '" + fechaPlazo.format(formatter) + "'", null);
+                        if(borrados > 0) {
+                            Log.i("Info", "Eventos pasados de fecha borrados");
+                        } else {
+                            Log.i("Info", "No hay eventos pasados de fecha");
+                        }
+                    }
+                } while(filas.moveToNext());
+                filas.close();
             } else {
                 Log.i("Info", "No hay eventos pasados de fecha");
             }
-            Log.i("Fecha de hoy", texto);
         } catch(SQLException ex) {
             Log.e("Error", "Error al eliminar eventos pasados de fecha", ex);
         }
