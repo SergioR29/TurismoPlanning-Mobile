@@ -126,7 +126,7 @@ public class CalendarioFragment extends Fragment implements EventoAdapter.OnItem
                 List<ColoredDate> coloredDates = new ArrayList<>();
                 do {
                     String plazoFecha = miCursor.getString(0);
-                    LocalDate fechaFormateada = LocalDate.parse(plazoFecha, DateTimeFormatter.ofPattern("d/M/yyyy"));
+                    LocalDate fechaFormateada = LocalDate.parse(plazoFecha, DateTimeFormatter.ofPattern("dd/MM/yyyy"));
 
                     Calendar calendar1 = Calendar.getInstance();
                     calendar1.set(fechaFormateada.getYear(), fechaFormateada.getMonthValue() - 1, fechaFormateada.getDayOfMonth());
@@ -208,7 +208,7 @@ public class CalendarioFragment extends Fragment implements EventoAdapter.OnItem
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(calendario.getSelectedDate());
 
-        String fechaSeleccionada = calendar.get(Calendar.DAY_OF_MONTH) + "/" + (calendar.get(Calendar.MONTH) + 1) + "/" + calendar.get(Calendar.YEAR);
+        String fechaSeleccionada = (calendar.get(Calendar.DAY_OF_MONTH) < 10 ? ("0" + calendar.get(Calendar.DAY_OF_MONTH)) : calendar.get(Calendar.DAY_OF_MONTH)) + "/" + ((calendar.get(Calendar.MONTH) + 1) < 10 ? ("0" + (calendar.get(Calendar.MONTH) + 1)) : (calendar.get(Calendar.MONTH) + 1)) + "/" + calendar.get(Calendar.YEAR);
         Log.i("Fecha de hoy", fechaSeleccionada);
 
         try {
