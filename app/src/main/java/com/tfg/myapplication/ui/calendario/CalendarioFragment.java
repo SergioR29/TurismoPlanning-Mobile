@@ -95,7 +95,7 @@ public class CalendarioFragment extends Fragment implements EventoAdapter.OnItem
                 Calendar calendar = Calendar.getInstance();
                 calendar.setTime(selectedDate);
 
-                String fechaSeleccionada = calendar.get(Calendar.DAY_OF_MONTH) + "/" + (calendar.get(Calendar.MONTH) + 1) + "/" + calendar.get(Calendar.YEAR);
+                String fechaSeleccionada = (calendar.get(Calendar.DAY_OF_MONTH) < 10 ? ("0" + calendar.get(Calendar.DAY_OF_MONTH)) : calendar.get(Calendar.DAY_OF_MONTH)) + "/" + ((calendar.get(Calendar.MONTH) + 1) < 10 ? ("0" + (calendar.get(Calendar.MONTH) + 1)) : (calendar.get(Calendar.MONTH) + 1)) + "/" + calendar.get(Calendar.YEAR);
                 FSel = fechaSeleccionada;
                 cargarEventos_dia(fechaSeleccionada);
             }
